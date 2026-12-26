@@ -106,7 +106,20 @@ Na pasta do projeto:
 python app.py
 ```
 
-O Gradio abrirá uma interface local e também tentará criar um link público temporário porque o projeto usa `app.launch(share=True)`.
+Ao executar localmente, o Gradio abrirá a interface no endereço configurado pelo servidor.
+
+## Hospedagem no Render
+
+O projeto está hospedado no Render. Para funcionar nesse ambiente, o `app.py` configura o Gradio para ouvir em `0.0.0.0`, permitindo que o serviço receba conexões externas.
+
+A porta é obtida da variável de ambiente `PORT` que por padrão vale 10000.
+
+```python
+porta = int(os.environ.get("PORT", 1000))
+app.launch(server_name="0.0.0.0", server_port=porta)
+```
+
+No Render, a plataforma fornece o valor de `PORT` automaticamente. Em uma execução local, o aplicativo usa a porta `1000` caso nenhuma variável tenha sido definida.
 
 ## Como usar
 
