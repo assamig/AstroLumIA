@@ -147,3 +147,4 @@ Os arquivos dentro de `tests/` registram experimentos separados para máscara, c
 - Não usa um modelo treinado para inventar estrelas.
 - Resultados podem variar conforme a resolução, o ruído e a intensidade da poluição luminosa da foto.
 - Imagens com céu muito escuro, estrelas muito fracas ou forte presença de luz artificial podem exigir ajustes no controle da interface.
+- A hospedagem da aplicação no Render fica inativa depois de 15 minutos sem acesso, e caso tenha novo acesso após esse período de inatividade, ela leva cerca de 1 minuto para ligar.
